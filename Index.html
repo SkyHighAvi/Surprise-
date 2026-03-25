@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      background: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial;
+    }
+    #btn {
+      padding: 20px 40px;
+      font-size: 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #animation {
+      display: none;
+      text-align: center;
+      color: white;
+      font-size: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<button id="btn" onclick="startAnimation()">Continue</button>
+
+<div id="animation">
+  🎉 HAPPY BIRTHDAY 🎉 <br><br>
+  🎂🎈🎁🎉🎊
+</div>
+
+<script>
+function startAnimation() {
+  document.getElementById("btn").style.display = "none";
+  let anim = document.getElementById("animation");
+  anim.style.display = "block";
+
+  let colors = ["red", "blue", "green", "purple", "orange"];
+  let i = 0;
+
+  let interval = setInterval(() => {
+    document.body.style.background = colors[i % colors.length];
+    i++;
+  }, 500);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    document.body.style.background = "pink";
+  }, 10000);
+}
+</script>
+
+</body>
+</html>
